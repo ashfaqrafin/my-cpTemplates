@@ -1,17 +1,18 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-using ll = long long;
-const ll INF = 4e18;
+// No `using ll` and no member named sz: start.cpp defines both as macros.
+const long long INF = 4e18;
 
 
 // ============================== Disjoint Set Union ==============================
 
 // Stores connected components for 0-based vertices.
+// size[find(u)] is the size of u's component.
 struct DSU {
-    vector<int> parent, sz;
+    vector<int> parent, size;
 
-    DSU(int n) : parent(n), sz(n, 1) {
+    DSU(int n) : parent(n), size(n, 1) {
         iota(parent.begin(), parent.end(), 0);
     }
 
@@ -24,9 +25,9 @@ struct DSU {
         u = find(u);
         v = find(v);
         if (u == v) return false;
-        if (sz[u] < sz[v]) swap(u, v);
+        if (size[u] < size[v]) swap(u, v);
         parent[v] = u;
-        sz[u] += sz[v];
+        size[u] += size[v];
         return true;
     }
 };
@@ -35,8 +36,8 @@ struct DSU {
 
 // =========================== Graph Traversals ===========================
 
-// Iterative DFS from start. Returns visited vertices in DFS order.
-// The adjacency list must be 0-based.
+// Iterative DFS from start. Returns visited vertices in DFS order,
+// the same order as dfsRecursive. The adjacency list must be 0-based.
 vector<int> dfs(const vector<vector<int>>& adj, int start) {
     int n = adj.size();
     vector<bool> visited(n, false);
@@ -44,18 +45,20 @@ vector<int> dfs(const vector<vector<int>>& adj, int start) {
     stack<int> st;
 
     st.push(start);
-    visited[start] = true;
 
     while (!st.empty()) {
         int u = st.top();
         st.pop();
+        // Mark on pop, not on push: a vertex already on the stack can still
+        // be reached first through a deeper path, as in a real DFS.
+        if (visited[u]) continue;
+        visited[u] = true;
         order.push_back(u);
 
-        for (int v : adj[u]) {
-            if (!visited[v]) {
-                visited[v] = true;
-                st.push(v);
-            }
+        // Push in reverse so neighbours are visited in list order.
+        for (int i = (int)adj[u].size() - 1; i >= 0; --i) {
+            int v = adj[u][i];
+            if (!visited[v]) st.push(v);
         }
     }
     return order;
@@ -227,10 +230,10 @@ vector<vector<int>> gridBfs(const vector<string>& grid, int sr, int sc) {
 
 // Dijkstra for non-negative weighted directed or undirected edges.
 // Returns INF for unreachable vertices.
-vector<ll> dijkstra(const vector<vector<pair<int, ll>>>& adj, int start) {
+vector<long long> dijkstra(const vector<vector<pair<int, long long>>>& adj, int start) {
     int n = adj.size();
-    vector<ll> distance(n, INF);
-    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
+    vector<long long> distance(n, INF);
+    priority_queue<pair<long long, int>, vector<pair<long long, int>>, greater<>> pq;
 
     distance[start] = 0;
     pq.push({0, start});

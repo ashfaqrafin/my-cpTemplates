@@ -12,20 +12,20 @@ const int mod = 1e9 + 7;
 
 // macros
 #define ios std::ios::sync_with_stdio(false); cin.tie(nullptr);cout.tie(nullptr);cout.precision(numeric_limits<double>::max_digits10);
-#define sq(a) (a) * (a)
+#define sq(a) ((a) * (a))
 #define int long long
 #define ll long long
 #define ld long double 
 #define vl __int128_t
 #define MAX LLONG_MAX
 #define MIN LLONG_MIN
-#define all(container) container.begin(), container.end()
+#define all(container) (container).begin(), (container).end()
 #define ff first
 #define ss second
 #define pb push_back
 #define sz(x) ((int)(x).size())
 #define endl '\n'
-#define up(x,y) ((x+y-1)/y)
+#define up(x,y) (((x)+(y)-1)/(y))
 // loop
 #define rep(v, s, e) for (int v = s; v < e; v++)
 #define repe(v, s, e) for (int v = s; v <= e; v++)
@@ -37,10 +37,10 @@ typedef pair<int, int> pii;
 #define maxheap(t) priority_queue<t, vector<t>>
 #define minheap(t) priority_queue<t, vector<t>, greater<t>>
 // modular operations
-int power_mod(int v, int n) {v %= mod;if(v == 0) return 0;n %= (mod - 1); int ret = 1;for(; n; n >>= 1, v = (v * v) % mod) if(n & 1) ret = (ret * v) % mod;return ret;}
-int mod_sub(int x, int y) {x %= mod; y %= mod;return (x + mod - y) % mod;}
-int mod_add(int x, int y) {x %= mod; y %= mod;return (x + y) % mod;}
-int mod_mul(int x, int y) {x %= mod; y %= mod;return (x * y) % mod;}
+int power_mod(int v, int n) {v %= mod;if(v < 0) v += mod;if(v == 0) return n == 0;n %= (mod - 1);if(n < 0) n += mod - 1; int ret = 1;for(; n; n >>= 1, v = (v * v) % mod) if(n & 1) ret = (ret * v) % mod;return ret;}
+int mod_sub(int x, int y) {x %= mod; y %= mod;return ((x - y) % mod + mod) % mod;}
+int mod_add(int x, int y) {x %= mod; y %= mod;return ((x + y) % mod + mod) % mod;}
+int mod_mul(int x, int y) {x %= mod; y %= mod;return (x * y % mod + mod) % mod;}
 int mod_inv(int x) {x %= mod;return power_mod(x, mod - 2);}
 int mod_div(int x, int y) {x %= mod; y %= mod;return mod_mul(x, mod_inv(y));}
 // modular operations

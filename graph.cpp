@@ -64,10 +64,7 @@ vector<int> dfs(const vector<vector<int>>& adj, int start) {
 
 // Recursive DFS helper. Call dfsRecursive(start, adj, visited, order).
 // This visits each reachable vertex once.
-void dfsRecursive(int u,
-                  const vector<vector<int>>& adj,
-                  vector<bool>& visited,
-                  vector<int>& order) {
+void dfsRecursive(int u, const vector<vector<int>>& adj, vector<bool>& visited, vector<int>& order) {
     visited[u] = true;
     order.push_back(u);
 
@@ -138,10 +135,7 @@ bool bipartite(const vector<vector<int>>& adj) {
 
 // Recursive bipartite helper. Start by assigning color 0 to u.
 // Pass -1 as the initial color of every vertex.
-bool bipartiteRecursive(int u,
-                        int color,
-                        const vector<vector<int>>& adj,
-                        vector<int>& colors) {
+bool bipartiteRecursive(int u, int color, const vector<vector<int>>& adj, vector<int>& colors) {
     colors[u] = color;
 
     for (int v : adj[u]) {
@@ -175,11 +169,7 @@ bool bipartiteRecursive(const vector<vector<int>>& adj) {
 
 // Recursive DFS helper for a grid using four directions.
 // '#' is blocked. Mark visited and fill order before recursive calls.
-void gridDfs(const vector<string>& grid,
-             int r,
-             int c,
-             vector<vector<bool>>& visited,
-             vector<pair<int, int>>& order) {
+void gridDfs(const vector<string>& grid, int r, int c, vector<vector<bool>>& visited, vector<pair<int, int>>& order) {
     int n = grid.size();
     int m = grid[0].size();
     int dr[4] = {-1, 1, 0, 0};
